@@ -57,6 +57,11 @@
 			"release-type": "node",
 			"component": "router",
 			"changelog-path": "CHANGELOG.md"
+		},
+		"packages/faro": {
+			"release-type": "node",
+			"component": "faro",
+			"changelog-path": "CHANGELOG.md"
 		}
 	}
 }

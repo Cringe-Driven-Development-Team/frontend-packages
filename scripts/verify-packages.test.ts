@@ -2,9 +2,10 @@ import { describe, expect, test } from "bun:test";
 import { checkManifest, packageNames } from "./verify-packages.ts";
 
 describe("packageNames", () => {
-	test("проверяются все девять пакетов, включая плагины, клиент и сериализатор", () => {
+	test("проверяются архивы всех публикуемых пакетов", () => {
 		expect([...packageNames].sort()).toEqual([
 			"clsx",
+			"faro",
 			"http-client",
 			"oxlint-plugin-jsdoc",
 			"react",

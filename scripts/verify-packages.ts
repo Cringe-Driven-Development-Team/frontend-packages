@@ -20,12 +20,14 @@ export type PackageName =
 	| "vite-plugin-bff-html"
 	| "vite-plugin-mkcert"
 	| "clsx"
-	| "router";
+	| "router"
+	| "faro";
 export const packageNames: PackageName[] = [
 	"react",
 	"zustand",
 	"clsx",
 	"router",
+	"faro",
 	"http-client",
 	"serialize-javascript",
 	"oxlint-plugin-jsdoc",
@@ -273,6 +275,18 @@ export async function verify(): Promise<void> {
 			{ "vite-plugin-mkcert": await localVersion(root, "vite-plugin-mkcert") },
 		);
 
+		await scenario(
+			"faro",
+			"faro",
+			[archives.faro],
+			workDir,
+			[
+				["bun", "x", "tsc", "--noEmit"],
+				["bun", "build", "main.ts", "--outdir", "out", "--target", "browser"],
+			],
+			{ faro: await localVersion(root, "faro") },
+		);
+
 		const vanillaModules = join(workDir, "scenario-vanilla", "node_modules", "@cdd-team");
 		if (await exists(join(vanillaModules, "react"))) {
 			throw new Error("vanilla-сценарий: @cdd-team/react установился, хотя это optional peer");
@@ -295,7 +309,7 @@ export async function verify(): Promise<void> {
 		}
 
 		console.log(
-			"OK: архивы react, zustand, clsx, router, http-client, serialize-javascript, oxlint-plugin-jsdoc, vite-plugin-bff-html, vite-plugin-mkcert и сценарии consumer/vanilla/router/http/vite-mkcert прошли проверку",
+			"OK: архивы faro, react, zustand, clsx, router, http-client, serialize-javascript, oxlint-plugin-jsdoc, vite-plugin-bff-html, vite-plugin-mkcert и сценарии consumer/vanilla/router/http/vite-mkcert/faro прошли проверку",
 		);
 	} finally {
 		await rm(workDir, { recursive: true, force: true });
