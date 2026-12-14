@@ -6,6 +6,7 @@
       "name": "frontend-packages",
       "devDependencies": {
         "@cdd-team/clsx": "workspace:*",
+        "@cdd-team/faro": "workspace:*",
         "@cdd-team/http-client": "workspace:*",
         "@cdd-team/react": "workspace:*",
         "@cdd-team/router": "workspace:*",
@@ -24,6 +25,10 @@
     "packages/clsx": {
       "name": "@cdd-team/clsx",
       "version": "0.1.1",
+    },
+    "packages/faro": {
+      "name": "@cdd-team/faro",
+      "version": "0.1.0",
     },
     "packages/http-client": {
       "name": "@cdd-team/http-client",
@@ -101,6 +106,8 @@
   },
   "packages": {
     "@cdd-team/clsx": ["@cdd-team/clsx@workspace:packages/clsx"],
+
+    "@cdd-team/faro": ["@cdd-team/faro@workspace:packages/faro"],
 
     "@cdd-team/http-client": ["@cdd-team/http-client@workspace:packages/http-client"],
 
